@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AKIA.js Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700&family=Sora:wght@600;800&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: #020205; }
+      ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+      .card-3d { transform-style: preserve-3d; }
+      .card-3d-inner { transform: translateZ(40px); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@angular/core": "https://aistudiocdn.com/@angular/core@^20.3.12",
+    "lit/": "https://aistudiocdn.com/lit@^3.3.1/",
+    "lit": "https://aistudiocdn.com/lit@^3.3.1"
+  }
+}
+</script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-dark': '#05030a',
+            'brand-bg': '#0a0a0f',
+            'brand-surface': '#101018',
+            'brand-primary': '#818cf8',
+            'brand-accent': '#f471b5',
+            'brand-cyan': '#22d3ee',
+            'brand-yellow': '#facc15',
+            'brand-magenta': '#d946ef',
+            'brand-violet': '#a78bfa',
+            'brand-teal': '#2dd4bf',
+            'brand-success': '#4ade80',
+            'brand-error': '#f87171',
+            'brand-light': '#e0e0e6',
+            'brand-muted': '#8a8a9e',
+            'brand-glass': 'rgba(16, 16, 24, 0.65)',
+          },
+          fontFamily: {
+             sans: ['Manrope', 'sans-serif'],
+             heading: ['Sora', 'sans-serif'],
+             mono: ['Fira Code', 'monospace'],
+          },
+          keyframes: {
+            'aurora-blob-float': {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            'core-in': {
+                '0%': { transform: 'scale(0)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            'orbit-path': {
+                '0%': { strokeDashoffset: '251.2' },
+                '100%': { strokeDashoffset: '0' },
+            },
+            'particle-fade': {
+                '0%, 100%': { opacity: '0' },
+                '50%': { opacity: '1' },
+            },
+            'fade-in': {
+              'from': { opacity: '0' },
+              'to': { opacity: '1' },
+            },
+            'icon-bounce': {
+              '0%, 100%': { transform: 'translateY(0) scale(1)' },
+              '50%': { transform: 'translateY(-8px) scale(1.1)' },
+            },
+            'slide-in-up': {
+              'from': { transform: 'translateY(100%)' },
+              'to': { transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            'aurora-blob-float-1': 'aurora-blob-float 20s infinite ease-in-out',
+            'aurora-blob-float-2': 'aurora-blob-float 25s infinite ease-in-out 5s',
+            'aurora-blob-float-3': 'aurora-blob-float 18s infinite ease-in-out 2s',
+            'core-in': 'core-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'orbit-path': 'orbit-path 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+            'fade-in': 'fade-in 0.8s ease-in-out forwards',
+            'icon-bounce': 'icon-bounce 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+            'slide-in-up': 'slide-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+  <body class="bg-brand-dark text-brand-light font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

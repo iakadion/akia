@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKIA.js Advanced Configuration</title>
+    <style>
+        body { background-color: #111; color: #eee; font-family: sans-serif; text-align: center; padding-top: 5rem; }
+    </style>
+</head>
+<body>
+    <h1>AKIA.js Advanced Configuration Example</h1>
+    <p>This page demonstrates manual control over the AKIA.js framework.</p>
+    <div id="root" style="margin-top: 2rem; padding: 2rem; border: 1px dashed #444;">
+        <!-- The custom app will render here -->
+    </div>
+
+    <!-- 
+      This is the akiaConfig object. It is defined *before* akia.js is loaded.
+      It overrides the default behavior of the framework.
+    -->
+    <script>
+        const akiaConfig = {
+            // We are turning off automatic file scanning.
+            automaticFileDiscovery: false,
+            
+            // We are providing a specific, ordered list of entry points.
+            // AKIA.js will only load and run this file.
+            entryPoints: ['./custom-app.js'],
+
+            // We are silencing the framework's informative console logs.
+            feedbackAndLogging: false, 
+        };
+    </script>
+
+    <!-- 
+      Now, we load the main AKIA.js framework. It will read the config
+      object we just defined and use it for its initialization.
+    -->
+    <script src="../akia.js"></script>
+</body>
+</html>

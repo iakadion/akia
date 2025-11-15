@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKIA.js Intelligent Questionnaire Example</title>
+    <style>
+        body { background-color: #111; color: #eee; font-family: sans-serif; padding: 2rem; }
+        h1 { color: #818cf8; }
+        pre { background-color: #0a0a0f; color: #e0e0e6; padding: 1.5rem; border-radius: 8px; font-family: 'Fira Code', monospace; line-height: 1.6; white-space: pre-wrap; }
+        .prompt { color: #f471b5; font-weight: bold; }
+        .user-input { color: #22d3ee; }
+        .info { color: #8a8a9e; }
+    </style>
+</head>
+<body>
+    <h1>AKIA.js Intelligent Questionnaire</h1>
+    <p>This page demonstrates the conceptual flow of the interactive questionnaire feature.</p>
+    <p>Open your browser's developer console to see the simulated interaction. In a real scenario, AKIA.js would prompt you with these questions if it cannot automatically determine your project's setup.</p>
+
+    <pre>
+<span class="prompt">[AKIA]</span> Welcome! I couldn't find a default entry point (like app.tsx or index.vue).
+<span class="prompt">[AKIA]</span> Let's configure your project interactively.
+
+<span class="prompt">[AKIA]</span> What is the main entry file for your application? (e.g., /ui/main.svelte)
+<span class="user-input">&gt; /components/App.vue</span>
+
+<span class="prompt">[AKIA]</span> Great. I see <span class="user-input">/components/App.vue</span>. Do you have any other files that need to be loaded first, like a global CSS or utility script? (Enter file paths, or press Enter to continue)
+<span class="user-input">&gt; /styles/global.scss</span>
+
+<span class="prompt">[AKIA]</span> Understood. Any other files? (Press Enter to continue)
+<span class="user-input">&gt;</span>
+
+<span class="prompt">[AKIA]</span> Configuration complete! I will now process the files in this order:
+<span class="info">1. /styles/global.scss</span>
+<span class="info">2. /components/App.vue</span>
+
+<span class="prompt">[AKIA]</span> Generating configuration...
+<span class="info">const akiaConfig = {</span>
+<span class="info">    automaticFileDiscovery: false,</span>
+<span class="info">    entryPoints: ['/styles/global.scss', '/components/App.vue'],</span>
+<span class="info">};</span>
+
+<span class="prompt">[AKIA]</span> Initializing transpilation engine...
+    </pre>
+    
+    <!-- A real implementation would include akia.js here -->
+    <!-- <script src="../akia.js"></script> -->
+</body>
+</html>
